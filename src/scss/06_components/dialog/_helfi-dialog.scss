@@ -1,0 +1,193 @@
+// Dialog loading spinner.
+@keyframes helfi-dialog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Dialog.
+.hdbt-admin .helfi-dialog.ui-dialog {
+  --helfi-dialog-radius: 12px;
+  border-radius: var(--helfi-dialog-radius);
+  box-shadow: 0 1px 2px rgb(20 45 82 / 2%), 0 3px 4px rgb(20 45 82 / 3%), 0 5px 8px rgb(20 45 82 / 4%);
+  font-size: remify(16px);
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: normal;
+  }
+
+  .helfi-dialog__header {
+    background: var(--color-info);
+    border-radius: var(--helfi-dialog-radius) var(--helfi-dialog-radius) 0 0;
+    height: auto;
+    padding-block: $spacing;
+    padding-inline-end: $spacing;
+    padding-inline-start: $spacing-and-half;
+  }
+
+  .helfi-dialog__title {
+    color: var(--color-white);
+    font-size: remify(24px);
+    font-weight: $font-weight-medium;
+  }
+
+  .helfi-dialog__close {
+    align-items: center;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0;
+    height: 2rem;
+    justify-content: center;
+    opacity: 1;
+    padding: 0;
+    width: 2rem;
+
+    > * {
+      display: none;
+    }
+
+    &::before {
+      background: var(--color-white);
+      content: '';
+      height: $spacing-double;
+      mask: var(--hel-icon--cross) center / contain no-repeat;
+      width: $spacing-double;
+    }
+
+    &:hover,
+    &:active,
+    &:focus {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-white);
+      outline-offset: 2px;
+    }
+  }
+
+  .helfi-dialog__body {
+    background: var(--color-white);
+    padding-inline: $spacing-and-half;
+  }
+
+  .helfi-dialog__heading {
+    color: var(--color-black-90);
+    font-size: remify(18px);
+    font-weight: $font-weight-bold;
+    margin: 0;
+  }
+
+  .helfi-dialog__text {
+    margin: 0 0 $spacing;
+  }
+
+  .helfi-dialog__message {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    font-size: remify(16px);
+    gap: $spacing-half;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    min-width: 100%;
+
+    &--loading::before {
+      animation: helfi-dialog-spin 0.8s linear infinite;
+      border: 3px solid var(--color-black-20);
+      border-radius: 50%;
+      border-top-color: var(--color-bus-dark);
+      content: '';
+      flex: 0 0 auto;
+      height: $spacing-and-half;
+      width: $spacing-and-half;
+    }
+  }
+
+  .helfi-dialog__options {
+    border: 0;
+    margin: $spacing-and-half 0 0;
+    padding: 0;
+
+    > legend {
+      margin-block-end: $spacing-and-half;
+      padding: 0;
+    }
+  }
+
+  .helfi-dialog__option {
+    align-items: center;
+    border-block-start: 1px solid var(--color-black-50);
+    column-gap: $spacing-and-half;
+    display: flex;
+    margin: 0;
+    padding: $spacing $spacing-and-half;
+
+    &:last-child {
+      border-block-end: 1px solid var(--color-black-50);
+    }
+
+    &:has(:checked) {
+      background-color: var(--color-bus-light);
+    }
+  }
+
+  .helfi-dialog__option-input {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .helfi-dialog__option-label {
+    font-size: remify(18px);
+    font-weight: $font-weight-regular;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+  }
+
+  .helfi-dialog__actions {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    margin-block-end: 0;
+    margin-block-start: $spacing-and-half;
+
+    .button {
+      align-items: center;
+      border-radius: var(--helfi-dialog-radius);
+      display: inline-flex;
+      font-size: remify(14px);
+      font-weight: $font-weight-medium;
+      gap: $spacing-half;
+      line-height: $spacing-and-half;
+      margin-block: 0;
+      padding-block: $spacing-half;
+      padding-inline: $spacing;
+    }
+
+    .hel-icon {
+      --icon-size: #{$spacing-and-half};
+    }
+
+    // Set the disabled button colors through Gin variables.
+    .button:disabled {
+      --gin-color-disabled: var(--color-white);
+      --gin-color-disabled-bg: var(--color-black-50);
+      --gin-color-disabled-border: var(--color-black-50);
+    }
+  }
+}
+
+.hdbt-admin .helfi-dialog__overlay {
+  background: color-mix(in srgb, var(--color-black-5) 90%, transparent);
+  opacity: 1;
+}

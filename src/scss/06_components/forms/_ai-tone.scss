@@ -30,6 +30,7 @@
 
     &:hover {
       color: var(--color-bus-dark);
+      text-decoration: underline;
     }
 
     &:focus {
@@ -40,7 +41,10 @@
   .ai-tone__section-link--active {
     background: var(--color-black-5);
     border-inline-start-color: var(--color-bus);
-    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
   }
 
   .ai-tone__section-status {
@@ -124,10 +128,6 @@
     overflow-wrap: anywhere;
     overflow-x: hidden;
     overflow-y: auto;
-
-    > * {
-      white-space: normal;
-    }
   }
 
   .ai-tone__pane--editing {
@@ -135,7 +135,6 @@
 
     &:focus {
       box-shadow: none;
-      outline: none;
     }
   }
 

@@ -1,0 +1,41 @@
+.entity-notifications {
+  list-style: none;
+  margin: var(--gin-spacing-xs) 0 0;
+  padding: 0;
+}
+
+.entity-notifications__item + .entity-notifications__item {
+  margin-block-start: $spacing-quarter;
+}
+
+.entity-notifications__link,
+.translation-state--outdated {
+  align-items: center;
+  display: inline-flex;
+  gap: $spacing-quarter;
+
+  .hel-icon {
+    --icon-size: #{$spacing-and-half};
+    flex-shrink: 0;
+  }
+}
+
+.entity-notifications .entity-notifications__link {
+  color: var(--gin-color-primary);
+  font-weight: $font-weight-medium;
+  text-decoration: underline solid;
+
+  &:hover {
+    color: var(--gin-color-primary-hover);
+  }
+}
+
+.translation-state--outdated,
+.entity-notifications__link.translation-state--outdated {
+  color: var(--link-alert-color);
+  font-weight: $font-weight-medium;
+
+  &:is(a):hover {
+    color: var(--link-alert-color-hover);
+  }
+}

@@ -14,37 +14,3 @@
 .dashboard__header--tight {
   padding-block-end: 0;
 }
-
-/* @todo Combine the "entity notifications" and "translations outdated" styles properly. */
-/* @todo See: /helfi_platform_config/assets/css/entity-notifications.css */
-.entity-notifications__link,
-.translation-state--outdated {
-  align-items: center;
-  display: inline-flex;
-  gap: $spacing-quarter;
-
-  .hel-icon {
-    --icon-size: 24px;
-    flex-shrink: 0;
-  }
-}
-
-.entity-notifications .entity-notifications__link {
-  color: var(--gin-color-primary);
-  text-decoration: underline solid;
-  font-weight: $font-weight-medium;
-
-  &:hover {
-    color: var(--gin-color-primary-hover);
-  }
-}
-
-.translation-state--outdated,
-.entity-notifications .translation-state--outdated {
-  color: var(--link-alert-color);
-  font-weight: $font-weight-medium;
-
-  &:is(a):hover {
-    color: var(--link-alert-color-hover);
-  }
-}

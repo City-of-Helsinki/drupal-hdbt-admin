@@ -1,0 +1,27 @@
+// Use the HDS info notification colors.
+.hdbt-admin .messages.messages--info {
+  background: var(--color-info-light);
+  border-color: var(--color-info-light);
+  color: var(--color-black-90);
+
+  .messages__header::before {
+    background-color: var(--color-info);
+  }
+
+  .messages__title,
+  .messages__content {
+    color: var(--color-black-90);
+  }
+
+  .messages__content a {
+    color: var(--color-bus);
+
+    &:hover {
+      color: var(--color-bus-dark);
+    }
+  }
+
+  .button--dismiss .icon-close {
+    background-color: var(--color-black-90);
+  }
+}

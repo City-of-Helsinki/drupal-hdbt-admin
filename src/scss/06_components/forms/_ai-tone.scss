@@ -138,6 +138,10 @@
     }
   }
 
+  .ai-tone__decision {
+    margin-inline-end: $spacing;
+  }
+
   // The word diff styles.
   .ai-tone__del {
     background: var(--color-metro-light);

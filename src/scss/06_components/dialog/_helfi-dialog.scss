@@ -74,17 +74,17 @@
     line-height: 1;
     margin: 0;
     min-width: 100%;
+  }
 
-    &--loading::before {
-      animation: helfi-dialog-spin 0.8s linear infinite;
-      border: 3px solid var(--color-black-20);
-      border-radius: 50%;
-      border-top-color: var(--color-bus-dark);
-      content: '';
-      flex: 0 0 auto;
-      height: $spacing-and-half;
-      width: $spacing-and-half;
-    }
+  .helfi-dialog__message--loading::before {
+    animation: helfi-dialog-spin 0.8s linear infinite;
+    border: 3px solid var(--color-black-20);
+    border-radius: 50%;
+    border-top-color: var(--color-bus-dark);
+    content: '';
+    flex: 0 0 auto;
+    height: $spacing-and-half;
+    width: $spacing-and-half;
   }
 
   .helfi-dialog__options {

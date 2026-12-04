@@ -59,6 +59,11 @@ language-reminder:
   dependencies:
     - core/drupal
 
+dialog:
+  version: HELFI_DEPLOYMENT_IDENTIFIER
+  js:
+    dist/js/dialog.min.js: {}
+
 global-styling:
   version: HELFI_DEPLOYMENT_IDENTIFIER
   css:

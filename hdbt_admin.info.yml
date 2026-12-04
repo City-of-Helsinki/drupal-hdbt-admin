@@ -20,6 +20,15 @@ libraries-override:
   select2/select2.min: hdbt_admin/select2.min
   # We need to customize the drop button JS for our needs.
   gin/dropbutton: hdbt_admin/drop-button
+  # Use the Gin message template with the dismiss button.
+  claro/messages:
+    js:
+      js/messages.js: false
+
+# Extend the Drupal dialog library.
+libraries-extend:
+  core/drupal.dialog:
+    - hdbt_admin/dialog
 
 # Regions
 regions:

@@ -1,107 +1,84 @@
-// Loading spinner.
-@keyframes ai-tone-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-// CKEditor dialog style overrides.
-.ai-tone__dialog .ck.ck-dialog {
-  // Resize the dialog window to gain better UX on smaller screens.
+.ai-tone {
+  box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  height: 90vh;
-  left: 50% !important; // The original value is added via JS to style attribute.
-  top: 50% !important; // The original value is added via JS to style attribute.
-  transform: translateY(-50%) translateX(-50%);
-  width: 96vw;
+  gap: $spacing-and-half;
+  height: 100%;
+  padding-block: $spacing-and-half;
 
-  @media (min-width: $breakpoint-xl) {
-    height: 80vh;
-    width: 90vw;
-  }
-
-  @media (width >= 1600px) {
-    height: 80vh;
-    margin: auto;
-    max-width: 1600px;
-    width: 80vw;
-  }
-
-  // Dialog header.
-  .ck.ck-form__header {
-    background-color: var(--color-bus-dark);
-    border-radius: $spacing-half $spacing-half 0 0;
-    grid-area: header;
-    padding: 0 $spacing;
-  }
-
-  .ck.ck-form__header .ck-button.ck-off {
-    color: var(--color-white);
-  }
-
-  .ck.ck-form__header__label {
-    color: var(--color-white);
-    cursor: pointer;
-    font-size: remify(16px);
-  }
-
-  // Dialog content.
-  .ck.ck-dialog__content.ai-tone__wrapper {
+  .ai-tone__sections {
+    border-inline-end: 1px solid var(--color-black-20);
     display: flex;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    padding-inline: $spacing;
-  }
-
-  .ai-tone__content {
-    display: flex;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     flex-direction: column;
-    min-height: 0;
-    width: 100%;
+    min-width: 120px;
+    overflow-y: auto;
+    padding-inline-end: $spacing;
   }
 
-  .ai-tone__tabs {
-    border-bottom: 1px solid var(--color-bus-dark);
+  .ai-tone__section-link {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-inline-start: 4px solid transparent;
+    color: var(--color-bus);
+    cursor: pointer;
     display: flex;
-    margin-block-start: $spacing-half;
-    margin-inline: -$spacing;
-    padding-inline: $spacing;
+    gap: $spacing-half;
+    line-height: 1;
+    padding: $spacing $spacing-and-half;
+    text-align: start;
 
-    .ai-tone__tab {
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      color: inherit;
-      cursor: pointer;
-      font: inherit;
-      padding: 0 $spacing $spacing-half;
+    &:hover {
+      color: var(--color-bus-dark);
+      text-decoration: underline;
+    }
 
-      &:hover {
-        color: var(--color-bus-dark);
-      }
-
-      &--active {
-        border-bottom-color: var(--color-bus-dark);
-        font-weight: $font-weight-bold;
-      }
+    &:focus {
+      box-shadow: none;
     }
   }
 
-  .ai-tone__panels {
+  .ai-tone__section-link--active {
+    background: var(--color-black-5);
+    border-inline-start-color: var(--color-bus);
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .ai-tone__section-status {
+    display: flex;
+    margin-inline-start: auto;
+
+    .hel-icon {
+      --icon-size: 20px;
+    }
+  }
+
+  .ai-tone__section-status--accepted {
+    color: var(--color-tram-dark);
+  }
+
+  .ai-tone__section-status--rejected {
+    color: var(--color-metro-dark);
+  }
+
+  .ai-tone__section-status--unchanged {
+    color: var(--color-black-60);
+  }
+
+  .ai-tone__section {
     display: flex;
     flex: 1 1 auto;
-    margin-block-start: $spacing-half;
+    flex-direction: column;
+    gap: $spacing-double;
     min-height: 0;
+    min-width: 0;
   }
 
-  .ai-tone__panel {
-    display: none;
-  }
-
-  .ai-tone__panel--active {
+  // Scroll the texts and keep the actions at the bottom.
+  .ai-tone__suggestion {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -116,23 +93,34 @@
   }
 
   .ai-tone__column {
+    border: 1px solid var(--color-black-40);
+    border-radius: var(--helfi-dialog-radius);
+    box-sizing: border-box;
     display: flex;
     flex: 1 1 50%;
     flex-direction: column;
+    gap: $spacing-half;
     min-height: 0;
     min-width: 0;
+    padding: $spacing-and-half;
   }
 
-  .ai-tone__heading {
-    font-size: remify(14px);
-    font-weight: $font-weight-bold;
-    margin: 0 0 $spacing-half;
+  .ai-tone__column--suggestion {
+    background: var(--color-info-light);
+  }
+
+  // Highlight the column while the suggestion is edited.
+  .ai-tone__column:has(.ai-tone__pane--editing) {
+    background: var(--color-white);
+    border-color: var(--color-bus);
+
+    &:focus-within {
+      outline: 2px solid var(--color-bus);
+      outline-offset: 2px;
+    }
   }
 
   .ai-tone__pane {
-    border: 2px solid var(--color-black-70);
-    border-radius: $spacing-quarter;
-    box-sizing: border-box;
     flex: 1 1 auto;
     max-width: 100%;
     min-height: 0;
@@ -140,11 +128,18 @@
     overflow-wrap: anywhere;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: $spacing;
+  }
 
-    > * {
-      white-space: normal;
+  .ai-tone__pane--editing {
+    cursor: text;
+
+    &:focus {
+      box-shadow: none;
     }
+  }
+
+  .ai-tone__decision {
+    margin-inline-end: $spacing;
   }
 
   // The word diff styles.
@@ -167,61 +162,4 @@
   [data-pane='comparison-suggestion'] .ai-tone__del {
     display: none;
   }
-
-  // Dialog actions.
-  .ck.ck-dialog__actions {
-    flex-shrink: 0;
-    justify-content: flex-start;
-    padding: 0 $spacing;
-  }
-
-  // Reset CKEditor styles for CTA buttons.
-  .ck.ck-dialog__actions .ck-button.ai-tone__reset {
-    background: none;
-    border: 0;
-    padding: 0;
-
-    &:active,
-    &:hover,
-    &:focus {
-      box-shadow: none;
-    }
-  }
-}
-
-// Use smaller size for the dialog when waiting for a response.
-.ai-tone__dialog--loading .ck.ck-dialog {
-  height: auto;
-  min-height: 200px;
-  width: 500px;
-
-  .ai-tone--message::before {
-    animation: ai-tone-spin 0.8s linear infinite;
-    border: 3px solid var(--color-black-20);
-    border-radius: 50%;
-    border-top-color: var(--color-bus-dark);
-    content: '';
-    flex: 0 0 auto;
-    height: $spacing-and-half;
-    width: $spacing-and-half;
-  }
-}
-
-// Use smaller size for the dialog when error occurs.
-.ai-tone__dialog--error .ck.ck-dialog {
-  height: auto;
-  min-height: 200px;
-  width: 700px;
-}
-
-// Styles for the loading and error messages.
-.ai-tone__dialog--loading .ck.ck-dialog .ai-tone--message,
-.ai-tone__dialog--error .ck.ck-dialog .ai-tone--message {
-  align-items: center;
-  display: flex;
-  font-size: remify(16px);
-  gap: $spacing-half;
-  justify-content: center;
-  line-height: 1;
-  min-width: 100%;
 }

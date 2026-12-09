@@ -1,0 +1,84 @@
+// Fit the similar content to the dialog height.
+.helfi-dialog__body:has(> .similar-content) {
+  display: flex;
+  flex-direction: column;
+}
+
+.similar-content {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  .similar-content__header {
+    display: flex;
+    flex-direction: column;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Clamp the page title to two lines.
+  .similar-content__title {
+    font-size: remify(24px);
+    font-weight: $font-weight-medium;
+    margin: $spacing 0 0;
+  }
+
+  .similar-content__meta {
+    margin: $spacing-half 0 $spacing;
+  }
+
+  // Scroll the page content and keep the link at the bottom.
+  .similar-content__content {
+    flex: 1 1 auto;
+    margin-inline-end: -$spacing;
+    min-height: 0;
+    overflow-y: auto;
+    padding-inline-end: $spacing;
+  }
+
+  // Custom text styles for the Markdown to HTML content.
+  .similar-content__text {
+    overflow-wrap: anywhere;
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 $spacing;
+    }
+
+    ul,
+    ol {
+      padding-inline-start: $spacing-and-half;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li {
+      margin-block-end: $spacing-quarter;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: remify(18px);
+      font-weight: $font-weight-medium;
+      letter-spacing: normal;
+      margin: $spacing-and-half 0 $spacing-half;
+    }
+  }
+
+  .similar-content__link {
+    flex-shrink: 0;
+  }
+}

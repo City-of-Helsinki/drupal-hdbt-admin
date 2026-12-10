@@ -76,13 +76,13 @@
     p {
       margin: 0;
     }
+  }
 
-    // Separate the matches with a line.
-    & + & {
-      border-block-start: 1px solid var(--color-black-20);
-      margin-block-start: $spacing;
-      padding-block-start: $spacing;
-    }
+  // Separate the matches with a line.
+  .similar-content__match + .similar-content__match {
+    border-block-start: 1px solid var(--color-black-20);
+    margin-block-start: $spacing;
+    padding-block-start: $spacing;
   }
 
   .similar-content__mark {

@@ -8,6 +8,10 @@
   flex: 1 1 auto;
   min-height: 0;
 
+  .similar-content__panel .helfi-dialog__column {
+    gap: 0;
+  }
+
   .similar-content__header {
     display: flex;
     flex-direction: column;
@@ -24,56 +28,60 @@
   }
 
   .similar-content__meta {
-    margin: $spacing-half 0 $spacing;
+    margin: $spacing-half 0 0;
   }
 
-  // Scroll the page content and keep the link at the bottom.
-  .similar-content__content {
+  .similar-content__panel[hidden] {
+    display: none;
+  }
+
+  .similar-content__matches {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: column;
     margin-inline-end: -$spacing;
     min-height: 0;
+    overflow-wrap: anywhere;
     overflow-y: auto;
     padding-inline-end: $spacing;
+
+    // Fade out the matches under the top and bottom edges.
+    &::before,
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      height: $spacing-and-half;
+      pointer-events: none;
+      position: sticky;
+      z-index: 1;
+    }
+
+    &::before {
+      background: linear-gradient(var(--color-white) 30%, rgb(255 255 255 / 0%));
+      inset-block-start: 0;
+    }
+
+    &::after {
+      background: linear-gradient(rgb(255 255 255 / 0%) 30%, var(--color-white));
+      inset-block-end: 0;
+    }
   }
 
-  // Custom text styles for the Markdown to HTML content.
-  .similar-content__text {
-    overflow-wrap: anywhere;
+  .similar-content__match {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-half;
+    margin-block-start: -$spacing-half;
 
-    > :first-child {
-      margin-block-start: 0;
+    p {
+      margin: 0;
     }
 
-    p,
-    ul,
-    ol {
-      margin: 0 0 $spacing;
-    }
-
-    ul,
-    ol {
-      padding-inline-start: $spacing-and-half;
-    }
-
-    ul {
-      list-style: disc;
-    }
-
-    ol {
-      list-style: decimal;
-    }
-
-    li {
-      margin-block-end: $spacing-quarter;
-    }
-
-    h4,
-    h5,
-    h6 {
-      font-size: remify(18px);
-      font-weight: $font-weight-medium;
-      letter-spacing: normal;
-      margin: $spacing-and-half 0 $spacing-half;
+    // Separate the matches with a line.
+    & + & {
+      border-block-start: 1px solid var(--color-black-20);
+      margin-block-start: $spacing;
+      padding-block-start: $spacing;
     }
   }
 
@@ -87,6 +95,7 @@
     color: var(--color-black-90);
     flex-shrink: 0;
     font-size: remify(16px);
+    margin-block-start: $spacing-half;
     text-decoration-style: solid;
   }
 }

@@ -17,7 +17,6 @@
     }
   }
 
-  // Clamp the page title to two lines.
   .similar-content__title {
     font-size: remify(24px);
     font-weight: $font-weight-medium;
@@ -78,7 +77,16 @@
     }
   }
 
+  .similar-content__mark {
+    background-color: var(--color-coat-of-arms-medium-light);
+    color: inherit;
+    padding-block: calc((1lh - 20px) / 2); // Fill the gap between the marked lines.
+  }
+
   .similar-content__link {
+    color: var(--color-black-90);
     flex-shrink: 0;
+    font-size: remify(16px);
+    text-decoration-style: solid;
   }
 }

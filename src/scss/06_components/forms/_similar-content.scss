@@ -1,0 +1,101 @@
+// Fit the similar content to the dialog height.
+.helfi-dialog__body:has(> .similar-content) {
+  display: flex;
+  flex-direction: column;
+}
+
+.similar-content {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  .similar-content__panel .helfi-dialog__column {
+    gap: 0;
+  }
+
+  .similar-content__header {
+    display: flex;
+    flex-direction: column;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .similar-content__title {
+    font-size: remify(24px);
+    font-weight: $font-weight-medium;
+    margin: $spacing 0 0;
+  }
+
+  .similar-content__meta {
+    margin: $spacing-half 0 0;
+  }
+
+  .similar-content__panel[hidden] {
+    display: none;
+  }
+
+  .similar-content__matches {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    margin-inline-end: -$spacing;
+    min-height: 0;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    padding-inline-end: $spacing;
+
+    // Fade out the matches under the top and bottom edges.
+    &::before,
+    &::after {
+      content: '';
+      flex-shrink: 0;
+      height: $spacing-and-half;
+      pointer-events: none;
+      position: sticky;
+      z-index: 1;
+    }
+
+    &::before {
+      background: linear-gradient(var(--color-white) 30%, rgb(255 255 255 / 0%));
+      inset-block-start: 0;
+    }
+
+    &::after {
+      background: linear-gradient(rgb(255 255 255 / 0%) 30%, var(--color-white));
+      inset-block-end: 0;
+    }
+  }
+
+  .similar-content__match {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-half;
+    margin-block-start: -$spacing-half;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Separate the matches with a line.
+  .similar-content__match + .similar-content__match {
+    border-block-start: 1px solid var(--color-black-20);
+    margin-block-start: $spacing;
+    padding-block-start: $spacing;
+  }
+
+  .similar-content__mark {
+    background-color: var(--color-coat-of-arms-medium-light);
+    color: inherit;
+    padding-block: calc((1lh - 20px) / 2); // Fill the gap between the marked lines.
+  }
+
+  .similar-content__link {
+    color: var(--color-black-90);
+    flex-shrink: 0;
+    font-size: remify(16px);
+    margin-block-start: $spacing-half;
+    text-decoration-style: solid;
+  }
+}

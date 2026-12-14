@@ -12,6 +12,7 @@ drop-button:
     dist/js/dropButton.min.js: {}
   dependencies:
     - core/drupal
+    - core/drupal.debounce
     - core/once
 
 language-switcher:
@@ -49,7 +50,6 @@ tpr-edit-form:
     dist/js/tprEditForm.min.js: {}
   dependencies:
     - core/drupal
-    - core/jquery
 
 updating-news-auto-toggle:
   version: HELFI_DEPLOYMENT_IDENTIFIER

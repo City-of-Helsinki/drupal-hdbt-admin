@@ -1,6 +1,6 @@
 'use strict';
 
-(($, Drupal) => {
+((Drupal) => {
   Drupal.behaviors.tprEditForm = {
     attach: function attach() {
       const newParent = document.querySelector('.region-sticky__items__inner');
@@ -22,4 +22,4 @@
       }
     },
   };
-})(jQuery, Drupal);
+})(Drupal);

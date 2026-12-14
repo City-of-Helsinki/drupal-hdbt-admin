@@ -10,7 +10,6 @@ core_version_requirement: ^10 || ^11
 # Define Libraries
 libraries:
   - hdbt_admin/global-styling
-  - hdbt_admin/global-scripting
   - hdbt_admin/list-of-links
   - hdbt_admin/language-switcher
 

@@ -28,7 +28,6 @@ const styles = [
 const staticFiles = [
   ['node_modules/select2/dist/js/select2.min.js', `${outDir}/js/select2.min.js`],
   ['node_modules/select2/dist/css/select2.min.css', `${outDir}/css/select2.min.css`],
-  ['src/fonts/**/*.{woff,eot,ttf,svg}', `${outDir}/fonts`],
 ];
 
 // Builder configurations.

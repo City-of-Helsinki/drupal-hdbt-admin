@@ -56,6 +56,10 @@
     overflow-wrap: anywhere;
     overflow-x: hidden;
     overflow-y: auto;
+
+    a {
+      text-decoration: none;
+    }
   }
 
   .ai-tone__pane--editing {
@@ -73,12 +77,14 @@
   // The word diff styles.
   .ai-tone__del {
     background: var(--color-metro-light);
+    border-bottom: 2px dashed var(--color-metro-dark);
     color: var(--color-metro-dark);
     text-decoration: none;
   }
 
   .ai-tone__ins {
     background: var(--color-tram-light);
+    border-bottom: 2px solid var(--color-tram-dark);
     color: var(--color-tram-dark);
     text-decoration: none;
   }

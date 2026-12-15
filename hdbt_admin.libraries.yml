@@ -75,6 +75,8 @@ global-styling:
   css:
     theme:
       dist/css/styles.min.css: {}
+  dependencies:
+    - claro/global-styling
 
 # This is here to make the contrib select2 module work since its asset management doesn't suit our proxy setup.
 select2.min:

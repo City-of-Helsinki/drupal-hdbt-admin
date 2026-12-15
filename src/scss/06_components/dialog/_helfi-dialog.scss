@@ -160,6 +160,88 @@
   }
 }
 
+// Dialog layout with a side navigation and content columns.
+.hdbt-admin .helfi-dialog {
+  .helfi-dialog__layout {
+    box-sizing: border-box;
+    display: flex;
+    gap: $spacing-and-half;
+    height: 100%;
+    padding-block: $spacing-and-half;
+  }
+
+  .helfi-dialog__nav {
+    border-inline-end: 1px solid var(--color-black-20);
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    min-width: 120px;
+    overflow-y: auto;
+    padding-inline-end: $spacing;
+  }
+
+  .helfi-dialog__nav-link {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-inline-start: 4px solid transparent;
+    color: var(--color-bus);
+    cursor: pointer;
+    display: flex;
+    gap: $spacing-half;
+    line-height: 1;
+    padding: $spacing $spacing-and-half;
+    text-align: start;
+
+    &:hover {
+      color: var(--color-bus-dark);
+      text-decoration: underline;
+    }
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .helfi-dialog__nav-link--active {
+    background: var(--color-black-5);
+    border-inline-start-color: var(--color-bus);
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .helfi-dialog__columns {
+    display: flex;
+    flex: 1 1 auto;
+    gap: $spacing;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .helfi-dialog__column {
+    border: 1px solid var(--color-black-40);
+    border-radius: var(--helfi-dialog-radius);
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 50%;
+    flex-direction: column;
+    gap: $spacing-half;
+    min-height: 0;
+    min-width: 0;
+    padding: $spacing-and-half;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .helfi-dialog__column--highlight {
+    background: var(--color-info-light);
+  }
+}
+
 .hdbt-admin .helfi-dialog__overlay {
   background: color-mix(in srgb, var(--color-black-5) 90%, transparent);
   opacity: 1;

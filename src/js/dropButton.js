@@ -2,11 +2,12 @@
   Drupal.behaviors.hdbtAdminDropButton = {
     attach: function (context) {
       once('hdbtAdminDropButton', '.dropbutton-multiple:has(.dropbutton--gin)', context).forEach((el) => {
+        const update = Drupal.debounce(() => this.updatePositionIfOpen(el), 100);
+        window.addEventListener('scroll', update);
+        window.addEventListener('resize', update);
+
         el.querySelector('.dropbutton__toggle').addEventListener('click', () => {
           this.updatePosition(el);
-
-          window.addEventListener('scroll', () => Drupal.debounce(this.updatePositionIfOpen(el), 100));
-          window.addEventListener('resize', () => Drupal.debounce(this.updatePositionIfOpen(el), 100));
         });
       });
     },

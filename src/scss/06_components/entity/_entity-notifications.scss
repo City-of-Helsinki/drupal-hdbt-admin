@@ -8,6 +8,11 @@
   margin-block-start: $spacing-quarter;
 }
 
+.entity-notifications__item .entity-notifications__hide {
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
 .entity-notifications__link,
 .translation-state--outdated {
   align-items: center;

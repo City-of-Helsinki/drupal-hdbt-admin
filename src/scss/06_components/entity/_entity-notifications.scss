@@ -8,6 +8,17 @@
   margin-block-start: $spacing-quarter;
 }
 
+.entity-notifications__item {
+  align-items: center;
+  column-gap: $spacing-quarter;
+  display: flex;
+  width: 100%;
+}
+
+.entity-notifications__item .entity-notifications__hide {
+  cursor: pointer;
+}
+
 .entity-notifications__link,
 .translation-state--outdated {
   align-items: center;

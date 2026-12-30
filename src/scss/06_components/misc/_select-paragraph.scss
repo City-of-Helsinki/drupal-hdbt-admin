@@ -78,8 +78,6 @@ $button-active-color: var(--gin-color-primary);
       max-height: 40vh;
       min-width: calc($button-wrapper-width - $button-border-thickness * 2);
       padding: 0;
-      // Gin (>= 5.0.18) positions the menu with CSS anchor positioning, but
-      // our dropButton.js positions it with fixed top/left values instead.
       position-anchor: auto;
       position-area: none;
       position-visibility: always;
@@ -97,7 +95,6 @@ $button-active-color: var(--gin-color-primary);
   // Override Gin styles for the paragraph list visibility toggle button.
   .dropbutton__toggle {
     border: 0;
-    // Gin (>= 5.0.18) offsets the toggle and gives it a fixed size.
     height: $button-height;
     inset-block-start: 0;
     min-height: $button-height;

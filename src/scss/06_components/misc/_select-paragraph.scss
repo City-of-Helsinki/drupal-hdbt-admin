@@ -48,6 +48,14 @@ $button-active-color: var(--gin-color-primary);
   .dropbutton-wrapper:not(.open) .dropbutton__item.secondary-action .select-paragraph__wrapper {
     opacity: 0;
   }
+
+  .dropbutton-wrapper.paragraphs-open--down.open .dropbutton__toggle {
+    border-radius: 0 $button-border-inner-radius 0 0;
+  }
+
+  .dropbutton-wrapper.paragraphs-open--up.open .dropbutton__toggle {
+    border-radius: 0 0 $button-border-inner-radius 0;
+  }
 }
 
 .hdbt-admin .select-paragraph,
@@ -60,7 +68,7 @@ $button-active-color: var(--gin-color-primary);
     border-radius: $button-border-radius;
     height: $button-height;
     min-height: $button-height;
-    width: calc($button-wrapper-width - $button-border-thickness * 2);
+    width: $button-wrapper-width;
 
     // Override Gin styles for the drop button items (the list of paragraphs).
     .dropbutton__items {
@@ -70,6 +78,11 @@ $button-active-color: var(--gin-color-primary);
       max-height: 40vh;
       min-width: calc($button-wrapper-width - $button-border-thickness * 2);
       padding: 0;
+      // Gin (>= 5.0.18) positions the menu with CSS anchor positioning, but
+      // our dropButton.js positions it with fixed top/left values instead.
+      position-anchor: auto;
+      position-area: none;
+      position-visibility: always;
     }
 
     // Override Gin styles for the single drop button item.
@@ -84,14 +97,17 @@ $button-active-color: var(--gin-color-primary);
   // Override Gin styles for the paragraph list visibility toggle button.
   .dropbutton__toggle {
     border: 0;
+    // Gin (>= 5.0.18) offsets the toggle and gives it a fixed size.
+    height: $button-height;
+    inset-block-start: 0;
     min-height: $button-height;
     min-width: $button-width;
+    width: $button-width;
     z-index: 5;
 
     &:hover,
     &:focus {
       background-color: $button-active-color;
-      border-radius: 0;
       box-shadow: none;
     }
 
@@ -108,14 +124,14 @@ $button-active-color: var(--gin-color-primary);
     border-inline-end: $button-border-thickness solid $button-active-color;
     border-inline-start: 0;
     border-radius: $button-border-inner-radius 0 0 $button-border-inner-radius;
-    height: $button-height;
+    height: calc($button-height - $button-border-thickness * 2);
     object-fit: cover;
     transition: transform .2s ease-in-out;
     width: 100px;
   }
 
   // Paragraph type selection wrapper for thumbnail and input tag.
-  .select-paragraph__wrapper {
+  .dropbutton__item > .select-paragraph__wrapper {
     align-items: center;
     background-color: $button-default-color;
     border: 0 !important;
@@ -146,7 +162,7 @@ $button-active-color: var(--gin-color-primary);
       display: block;
       font-size: remify(14px);
       margin: 0;
-      min-height: $button-height;
+      min-height: calc($button-height - $button-border-thickness * 2);
       padding: 0 0 0 $spacing;
       text-align: left;
       width: 100%;

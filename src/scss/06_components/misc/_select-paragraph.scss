@@ -78,9 +78,6 @@ $button-active-color: var(--gin-color-primary);
       max-height: 40vh;
       min-width: calc($button-wrapper-width - $button-border-thickness * 2);
       padding: 0;
-      position-anchor: auto;
-      position-area: none;
-      position-visibility: always;
     }
 
     // Override Gin styles for the single drop button item.

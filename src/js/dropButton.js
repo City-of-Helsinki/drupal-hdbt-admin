@@ -47,7 +47,16 @@
         right: `${window.innerWidth - Math.round(boundingRect.right) + 1}px`,
       };
 
-      if ('ltr' === preferredDir) {
+      // The paragraph selection menu opens from the start edge of the button.
+      // Other menus open from the end edge, so they stay inside the viewport
+      // when the button is near the end of the page.
+      if (!el.querySelector('.select-paragraph')) {
+        const buttonRect = el.querySelector('.dropbutton').getBoundingClientRect();
+        leftAlignStyles.left = `${buttonRect.left}px`;
+        rightAlignStyles.right = `${document.documentElement.clientWidth - buttonRect.right}px`;
+
+        Object.assign(dropMenu.style, 'ltr' === preferredDir ? rightAlignStyles : leftAlignStyles);
+      } else if ('ltr' === preferredDir) {
         Object.assign(dropMenu.style, leftAlignStyles);
       } else {
         Object.assign(dropMenu.style, rightAlignStyles);

@@ -42,33 +42,16 @@
     <div aria-hidden="true" id="language-switcher-dropdown" class="language-switcher__dropdown">
       <div class="language-links">
         {% for item in links %}
-          {% set language_link = '' %}
-          {% set lang = item.link['#options']['#abbreviation'] %}
-          {% set untranslated = item.link['#options']['#untranslated'] %}
-          {% set alternative_language = item.link['#options']['#alternative_language'] %}
-          {% set classes = ['language-link'] %}
-
-          {# Check if link is part of alternative menu and set class accordingly. #}
-          {% set classes = classes|merge([alternative_language ? 'is-alternative' : '']) %}
-
-          {% if not untranslated and lang != language.id %}
-            {% set language_link = path('<current>', {}, {'language': item.link['#options']['language']}) %}
-            {% set element = 'a' %}
-          {% elseif lang == language.id %}
-            {% set element = 'span' %}
-            {% set classes = classes|merge([lang == language.id ? 'is-active' : '']) %}
+          {% if item.state == 'link' %}
+            <a
+              class="language-link"
+              href="{{ path('<current>', {}, {'language': item.link['#options']['language']}) }}"
+              lang="{{ item.langcode }}"
+            >{{ item.text|capitalize }}</a>
           {% else %}
-            {% set element = 'span' %}
-            {% set classes = classes|merge(['is-disabled']) %}
+            {# TODO: Find out the best way to indicate inactive languages from accessibility point of view #}
+            <span class="language-link {{ item.state == 'current' ? 'is-active' : 'is-disabled' }}">{{ item.text|capitalize }}</span>
           {% endif %}
-
-          {# Construct the element based on variables. #}
-          {# TODO: Find out the best way to indicate inactive languages from accessibility point of view #}
-          <{{ element }}
-            {{ create_attribute({'class': classes}) }}
-            {{ language_link ? create_attribute({'href': language_link}) }}
-            {{ element == 'a' ? create_attribute({'lang': lang}) }}
-          >{{ item.text|capitalize }}</{{ element }}>
         {% endfor %}
       </div>
     </div>

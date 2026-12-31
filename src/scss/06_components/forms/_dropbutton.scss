@@ -31,3 +31,11 @@
 .hdbt-admin .dropbutton-wrapper.open .dropbutton > .dropbutton__item.secondary-action {
   border: 0;
 }
+
+// Gin positions the drop button menu with CSS anchor positioning, but our
+// dropButton.js positions it with fixed top/left values instead.
+.hdbt-admin .dropbutton--gin .dropbutton__items {
+  position-anchor: auto;
+  position-area: none;
+  position-visibility: always;
+}
